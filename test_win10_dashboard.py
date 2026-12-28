@@ -12,6 +12,7 @@ class Win10(unittest.TestCase):
         self.assertIn('&lt;script&gt;',page)
         self.assertNotIn('<script>',page)
         self.assertIn('Content-Security-Policy',page)
+        self.assertIn('href="data:image/svg+xml;base64,',page)
     def test_invalid_report(self):
         with self.assertRaises(ValueError):
             w10.render({})
